@@ -16,7 +16,7 @@ It is an e-ink door sign. Do you ever get tired of changing the signs on your do
 
 - [What is this?](#what-is-this)
 - [Why I built it](#why-i-built-it)
-- [How it works (in 30 secs)](#how-it-works-in-30-secs)
+- [How it works](#how-it-works-in-30-secs)
 - [Images and diagrams](#images-and-diagrams)
 - [Parts list](#parts-list)
 - [Assembly instructions](#assembly-instructions)
@@ -33,17 +33,15 @@ It is an e-ink door sign. Do you ever get tired of changing the signs on your do
 
 ## What is this?
 
-This is a low energy e-ink door sign with a large 7.5 inch screen (800 x 480, black and white). It is thin (176 x 124 x 16 mm) and can be placed on any flat door using Command strips, so no drilling.
+This is a low energy e ink door sign with a large 7.5 inch screen (800 x 480, black and white). It is thin (176 x 124 x 16 mm) and can be placed on any flat door using Command strips, so no drilling.
 
-It has 3 buttons on the bottom: **Edit** to change the sign, and **Next** and **Back** to cycle through the signs you saved. There is also a small slide switch to turn it off. It can be charged via USB-C.
+It has 3 buttons on the bottom: **Edit** to change the sign, and **Next** and **Back** to cycle through the signs you saved. There is also a small slide switch to turn it off. It can be charged using USBC.
 
 You can put these on it:
 - A status, like "Studying" or "Do not disturb"
 - Any message you type
 - A photo
 - A drawing you do with your finger
-
-I designed the PCB and the case from scratch, it is not a kit.
 
 ---
 
@@ -53,16 +51,16 @@ I was tired of always getting interrupted. People always barged in, and if it wa
 
 ---
 
-## How it works (in 30 secs)
+## How it works
 
-1. The sign is asleep nearly all the time. E-ink only needs power when the picture changes, so the picture stays there even when it is turned off.
+1. The sign is asleep nearly all the time. E ink only needs power when the picture changes, so the picture stays there even when it is turned off.
 2. You press **Edit**. The ESP32 wakes up, joins your Wi-Fi and shows a QR code.
-3. You scan the code with your phone and a page opens. No app needed.
+3. You scan the code with your phone and a page opens.
 4. You pick a status, type something, choose a photo or draw, then press "Put it on the door".
 5. The screen blinks for a few seconds and your new sign is there.
-6. After 3 quiet minutes it goes back to sleep.
+6. After 3 minutes it goes back to sleep.
 
-**Next** and **Back** work without Wi-Fi or a phone. It can save 24 signs.
+**Next** and **Back** work without Wi-Fi or a phone. It can save  like around 24 signs.
 
 ---
 
@@ -92,27 +90,19 @@ I was tired of always getting interrupted. People always barged in, and if it wa
 
 ## Parts list
 
-**Main parts**
+**BOM with out links**
 
 | Part | How many |
 |---|---|
-| Custom PCB, 80 x 45 mm, 2 layers, 1.6 mm thick | 1 |
-| Waveshare 7.5 inch e-paper V2 screen, black and white, the bare screen (no driver board needed) | 1 |
-| Flat 3.7 V LiPo battery, about 2000 mAh, no bigger than 50 x 60 x 6.5 mm, **with built-in protection** and a JST PH 2-pin plug | 1 |
+|  PCB 2 layers, 1.6 mm thick | 1 |
+| Waveshare 7.5 inch e paper V2 screen, black and white | 1 |
+| Flat 3.7 V LiPo battery, about 2000 mAh, max size = 50 x 60 x 6.5 mm, **should have built-in protection** and a JST PH 2pin plug | 1 |
 | M2 heat-set inserts, 3.6 mm wide x 3 mm long | 8 |
-| M2 x 6 pan head screws (PCB to the middle plate) | 4 |
-| M2 x 8 countersunk screws (back cover) | 4 |
+| M2 x 6 pan head screws (for the pcb) | 4 |
+| M2 x 8 countersunk screws (for the back cover) | 4 |
 | Command picture hanging strips | 4 pairs |
-| Thin double-sided foam tape, for the battery | a bit |
+| Thin double-sided foam tape, for the battery | a bit , like a strip or 2 |
 
-**3D printed parts** (PLA or PETG, no supports needed)
-
-| Part | How many | Which way up to print it |
-|---|---|---|
-| Front frame | 1 | Front face down |
-| Middle plate | 1 | Posts up |
-| Back cover | 1 | Screw holes facing up |
-| Button cap | 3 | The end you press facing down, 0.12 mm layers |
 
 **Parts on the PCB**
 
@@ -164,14 +154,14 @@ All the resistors are 0603 except R14.
    - Then the capacitors, the diodes, the LED and L1
    - Then the switches
    - Lastly J3, J1, U1 and J2
-2. Check the direction of the diodes, the LED and the chips before you solder them. They only work one way round.
+2. Check the direction of the diodes, the LED and the chips before you solder them for teh polarity.
 3. U1 has a big pad underneath, so solder paste with a hot plate or hot air is much easier than an iron. It also helps with the tiny pins on J3 and J1.
 4. Clean the board with isopropyl alcohol and let it dry.
 5. Look for solder bridges, mainly on J3 and J1. Then use a multimeter to check there is no short across C1, C2 or C5.
 
 ### 2. Flash and test it
 
-Do this **before** it goes in the case, as you can't reach the Boot and Reset buttons afterwards.
+Do this before it goes in the case, as you can't reach the Boot and Reset buttons afterwards.
 
 1. With no battery and no screen attached, plug in USB-C and turn the slide switch on. Check that you get about 3.3 V across C5. If you don't, or something gets hot, unplug it.
 2. Hold **Boot**, tap **Reset**, then let go of Boot.

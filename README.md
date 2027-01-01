@@ -104,7 +104,7 @@ I kept getting interrupted. People would barge straight in, and if the door was 
 | U1 | ESP32-S3-WROOM-1-N8 |
 | U2 | MCP73831-2 battery charger |
 | U3 | XC6220B331MR, 3.3 V regulator |
-| U4 | USBLC6-2SC6, protects the USB |
+| U4 | USBLC6-2SC6 |
 | Q1 | AO3401A |
 | Q2 | Si1308EDL |
 | D1 | US1A |

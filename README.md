@@ -183,4 +183,4 @@ Do this before the board goes in the case, because you can't reach Boot and Rese
 
 ---
 
-PS: I used an LLM to create the firmware and to organise the parts list.
+PS: I used an LLM to create the firmware,to organise the parts list and for the grammar and syntax.

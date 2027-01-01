@@ -9,17 +9,13 @@
 
   This is a low energy,e ink door sign with a large screen{input size later} , it is thin and can be placed on any door using strips, also has 3 buttons to cycle throu the functions and turn it of. it can also be charged via usb-c.
 
-<img width="532" height="756" alt="image" src="https://github.com/user-attachments/assets/e6551a04-27c0-43b9-b9ea-d6456de387ae" />
+<img width="3296" height="2547" alt="image" src="https://github.com/user-attachments/assets/eed51b10-d255-41e6-8a4a-119645142b44" />
 
 
 
 
 
-<img width="14030" height="9923" alt="Assembly 1 (19)" src="https://github.com/user-attachments/assets/dd544328-b66b-4a41-be6f-b6a7d07f674c" />
-
-
-
-Onshape link = https://cad.onshape.com/documents/e3ea2a8dce756d3e28ba0ed2/w/b44164742f645132d3413e84/e/23451d8a78cdce11df78b1ae?renderMode=0&uiState=6a40249c9a392f71b3cf0f7e
+Onshape link = https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11a6cfbd3ba121e8d0a511/e/ed712494e4c47ab6de57b604?renderMode=0&rightPanel=explodedViewPanel&uiState=6b3785564ab39319d6abb0b5
   ---
 
  ## Table of Contents

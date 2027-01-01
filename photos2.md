@@ -6,4 +6,5 @@
 <img width="3296" height="2547" alt="Assembly 1 (1)" src="https://github.com/user-attachments/assets/0db29495-b863-4ba4-8dba-0d06ddb1c8df" />
 <img width="3296" height="2547" alt="Assembly 1" src="https://github.com/user-attachments/assets/514dde71-f0f7-4340-8bd3-cbea9c182e72" />
 
-![Uploading door sign.png…]()
+<img width="857" height="485" alt="Screenshot from 2027-01-01 21-47-51" src="https://github.com/user-attachments/assets/7cabefe1-66a9-4a21-b5f2-44595fb39db8" />
+<img width="1074" height="768" alt="Screenshot from 2027-01-01 21-48-09" src="https://github.com/user-attachments/assets/18419114-9e33-4532-b892-f7b31a83e4de" />

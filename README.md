@@ -90,7 +90,7 @@ I kept getting interrupted. People would barge straight in, and if the door was 
 |---|---|
 | PCB, 2 layers, 1.6 mm thick | 1 |
 | Waveshare 7.5 inch e-paper V2 screen, black and white | 1 |
-| Flat 3.7 V LiPo battery, about 2000 mAh, max size 50 x 60 x 6.5 mm, with a JST PH 2-pin plug. It should have built-in protection| 1 |
+| Flat 3.7 V LiPo battery, about 2000 mAh, max size 50 x 60 x 6.5 mm, with a JST PH 2-pin plug. It should have built in protection| 1 |
 | M2 heat-set inserts, 3.6 mm wide x 3 mm long | 8 |
 | M2 x 6 pan head screws (for the PCB) | 4 |
 | M2 x 8 countersunk screws (for the back cover) | 4 |
@@ -147,10 +147,8 @@ All the resistors are 0603 except R14.
    - Capacitors, diodes, the LED and L1
    - Switches
    - J3, J1, U1 and J2 last
-2. Before you solder the diodes, the LED and the chips, check they're the right way round.
-3. U1 has a big pad underneath, so solder paste with a hot plate or hot air is much easier than an iron. It also helps with the tiny pins on J3 and J1.
-4. Clean the board with isopropyl alcohol and let it dry.
-5. Look for solder bridges, mainly on J3 and J1. Then use a multimeter to check there's no short across C1, C2 or C5.
+2. Before you solder the diodes, the LED and the chips, check the polarity.
+3. Clean the board with isopropyl alcohol and let it dry.
 
 ### 2. Flash and test it
 
@@ -166,21 +164,19 @@ Do this before the board goes in the case, because you can't reach Boot and Rese
 
 ### 3. Prepare the enclosure
 
-- Put the heat-set inserts into the 3D printed case with a soldering iron. 4 go in the far corners of the front frame, and the other 4 go in the short posts with holes on the middle plate.
-- Push them in until they're flush with the top, then let them cool.
+- Put the heat set inserts into the 3D printed case with a soldering iron. 4  in the far corners of the frame, and the other 4 go in the short posts with holes on the middle plate.
 - Check that the button caps slide freely in their holes. If they stick, sand them a bit.
 
 ### 4. Final assembly
 
-1. Put the frame face down on a desk. Lay the screen in it, picture side down, with the flat cable towards the button holes. Hold the glass by its edges, as it's thin and can crack.
+1. Put the frame face down on a desk. Lay the screen in it, picture side down, with the flat cable towards the button holes.
 2. Place the middle plate on the back of the screen and bring the flat cable through the notch at the bottom.
 3. Put the 3 button caps into their holes from the inside, so the tips will press on the switches on the PCB.
 4. Attach the screen cable to J3 and close the latch, then fold the PCB down onto its 4 posts. Don't crease the cable.
 5. Screw the PCB down with the four M2 x 6 screws. Press each button to check that it clicks.
 6. Stick the battery in its slot with the foam tape and guide the wires out through the gap at the top. Keep them away from the posts so they don't get pinched.
 8. Turn the slide switch off, plug the battery into J2, then turn it on and check that everything works.
-9. Put the back cover on and screw it shut with the four M2 x 8 screws. If it doesn't sit flat, something is trapped, so don't force it.
-10. Stick it to your door with the strips, and you're done.
+9. Put the back cover on and screw it shut with the four M2 x 8 screws. 
 
 ---
 
@@ -190,11 +186,11 @@ Do this before the board goes in the case, because you can't reach Boot and Rese
 |---|---|
 | Press **Next** or **Back** | Shows another saved sign |
 | Press **Edit** | Shows a QR code so you can change the sign from your phone |
-| Hold **Edit** for 5 seconds | Same, but on the sign's own Wi-Fi |
-| Hold **Next** and **Back** for 10 seconds | Forgets the Wi-Fi and PIN, but keeps your signs |
+| Hold **Edit** for 5 seconds | Same, but on the sign's own WiFi |
+| Hold **Next** and **Back** for 10 seconds | Forgets the WiFi and PIN, but keeps your signs |
 | Slide switch | Turns it off. You need a pen tip to reach it, and the picture stays on the screen |
 
-**First time:** the sign makes its own Wi-Fi and shows 2 QR codes. Scan the first to join it and the second to open the page. Then add your home Wi-Fi in Settings (it has to be 2.4 GHz). After that there's only one code to scan.
+**First time:** the sign makes its own Wi-Fi and shows 2 QR codes. Scan the frst to join it and the second to open the page. Then add your home WiFi in Settings it has to be 2.4 GHz. After that there's only one code to scan.
 
 **Set a PIN** in Settings if you don't want other people changing your sign, because anyone can press Edit.
 

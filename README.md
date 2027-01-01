@@ -41,7 +41,7 @@ You can put these on it:
 
 ## Why I built it
 
-I kept getting interrupted. People would barge straight in, and if the door was locked they'd just knock really loudly instead. I wanted a way to show that I'm busy so they'd leave me alone, and this is what I came up with.
+I kept getting interrupted. People would barge straight in, and if the door was locked they'd just knock really loudly instead. I wanted a way to show that I'm busy so they'd leave me alone so i thought about perhaps making this as a sort of preventive.
 
 ---
 
@@ -84,13 +84,13 @@ I kept getting interrupted. People would barge straight in, and if the door was 
 
 ## Parts list
 
-**What you need (no links)**
+**What you need **
 
 | Part | How many |
 |---|---|
 | PCB, 2 layers, 1.6 mm thick | 1 |
 | Waveshare 7.5 inch e-paper V2 screen, black and white | 1 |
-| Flat 3.7 V LiPo battery, about 2000 mAh, max size 50 x 60 x 6.5 mm, with a JST PH 2-pin plug. **It should have built-in protection** | 1 |
+| Flat 3.7 V LiPo battery, about 2000 mAh, max size 50 x 60 x 6.5 mm, with a JST PH 2-pin plug. It should have built-in protection| 1 |
 | M2 heat-set inserts, 3.6 mm wide x 3 mm long | 8 |
 | M2 x 6 pan head screws (for the PCB) | 4 |
 | M2 x 8 countersunk screws (for the back cover) | 4 |
@@ -178,7 +178,6 @@ Do this before the board goes in the case, because you can't reach Boot and Rese
 4. Attach the screen cable to J3 and close the latch, then fold the PCB down onto its 4 posts. Don't crease the cable.
 5. Screw the PCB down with the four M2 x 6 screws. Press each button to check that it clicks.
 6. Stick the battery in its slot with the foam tape and guide the wires out through the gap at the top. Keep them away from the posts so they don't get pinched.
-7. **Check the battery plug with a multimeter before you plug it in.** Red (+) has to meet pin 1 of J2, and black (-) has to meet pin 2. Not all batteries are wired the same way, and a backwards one can catch fire.
 8. Turn the slide switch off, plug the battery into J2, then turn it on and check that everything works.
 9. Put the back cover on and screw it shut with the four M2 x 8 screws. If it doesn't sit flat, something is trapped, so don't force it.
 10. Stick it to your door with the strips, and you're done.

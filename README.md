@@ -2,8 +2,8 @@
 
 Do you get tired of people barging into your room ,annoying you or knocking a ton when its locked , i might have a solution.
 
-<!-- PHOTO: finished sign -->
-*[ photo goes here ]*
+<img width="3296" height="2547" alt="image" src="https://github.com/user-attachments/assets/c06a8c32-b0a2-4a39-aad4-c23a4b64e537" />
+
 
 **CAD on Onshape:** https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11a6cfbd3ba121e8d0a511/e/ed712494e4c47ab6de57b604?renderMode=0&rightPanel=explodedViewPanel&uiState=6b3785564ab39319d6abb0b5
 
@@ -60,17 +60,12 @@ I kept getting interrupted. People would barge straight in, and if the door was 
 
 ## Images and diagrams
 
-**On the door**
-<!-- PHOTO: sign on the door -->
-*[ photo goes here ]*
 
-**Exploded view**
-<!-- PHOTO: exploded view from Onshape -->
-*[ photo goes here ]*
+<img width="3296" height="2547" alt="image" src="https://github.com/user-attachments/assets/e4119dad-39c9-4721-bd9b-e4edea8b9c03" />
 
-**PCB**
-<!-- PHOTO: PCB, front and back -->
-*[ photo goes here ]*
+![Uploading image.png…]()
+
+
 
 **Schematic**
 <!-- PHOTO: KiCad schematic -->

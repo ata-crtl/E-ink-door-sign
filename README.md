@@ -74,6 +74,7 @@ I was tired of always getting interrupted , people always barged in , if it was 
   7. flash the esp-32
   8. place the back cover on and screw it shut
 
+ps : A llm was used to create the firmware.
   
   
 

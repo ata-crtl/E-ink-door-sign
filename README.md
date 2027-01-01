@@ -1,14 +1,11 @@
-# E-ink-door-sign
+# E-ink door sign
 
-*What is this project?*
-It is an e-ink door sign. Do you ever get tired of changing the signs on your door, or people coming in without knocking? You can have a sign that you can change quickly from your phone to display whatever you want, perhaps even a warning for those venturing into your room.
-
-**COMPLETE E-INK-DOOR-SIGN**
+Sick of swapping the paper sign on your door, or of people walking in without knocking? This is an e-ink sign you can change from your phone in a few seconds. Put whatever you like on it, including a warning to anyone thinking of coming in.
 
 <!-- PHOTO: finished sign -->
 *[ photo goes here ]*
 
-**Onshape link:** https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11a6cfbd3ba121e8d0a511/e/ed712494e4c47ab6de57b604?renderMode=0&rightPanel=explodedViewPanel&uiState=6b3785564ab39319d6abb0b5
+**CAD on Onshape:** https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11a6cfbd3ba121e8d0a511/e/ed712494e4c47ab6de57b604?renderMode=0&rightPanel=explodedViewPanel&uiState=6b3785564ab39319d6abb0b5
 
 ---
 
@@ -16,7 +13,7 @@ It is an e-ink door sign. Do you ever get tired of changing the signs on your do
 
 - [What is this?](#what-is-this)
 - [Why I built it](#why-i-built-it)
-- [How it works](#how-it-works-in-30-secs)
+- [How it works](#how-it-works)
 - [Images and diagrams](#images-and-diagrams)
 - [Parts list](#parts-list)
 - [Assembly instructions](#assembly-instructions)
@@ -25,42 +22,39 @@ It is an e-ink door sign. Do you ever get tired of changing the signs on your do
   - [3. Prepare the enclosure](#3-prepare-the-enclosure)
   - [4. Final assembly](#4-final-assembly)
 - [How to use it](#how-to-use-it)
-- [Charging and battery safety](#charging-and-battery-safety)
-- [What is tested so far](#what-is-tested-so-far)
-- [Credits](#credits)
 
 ---
 
 ## What is this?
 
-This is a low energy e ink door sign with a large 7.5 inch screen (800 x 480, black and white). It is thin (176 x 124 x 16 mm) and can be placed on any flat door using Command strips, so no drilling.
+It's a low-energy door sign with a big 7.5 inch black and white e-ink screen (800 x 480). The whole thing is 176 x 124 x 16 mm, so it's pretty thin, and it sticks to any flat door with Command strips. No drilling.
 
-It has 3 buttons on the bottom: **Edit** to change the sign, and **Next** and **Back** to cycle through the signs you saved. There is also a small slide switch to turn it off. It can be charged using USBC.
+There are 3 buttons along the bottom. **Edit** changes the sign, and **Next** and **Back** flick through the ones you've saved. There's also a small slide switch to turn it off, and it charges over USB-C.
 
 You can put these on it:
 - A status, like "Studying" or "Do not disturb"
 - Any message you type
 - A photo
-- A drawing you do with your finger
+- Something you draw with your finger
 
 ---
 
 ## Why I built it
 
-I was tired of always getting interrupted. People always barged in, and if it was locked they knocked really loudly. So I thought of building this as a way for them to realise I'm busy, or doing something etc, and leave me alone.
+I kept getting interrupted. People would barge straight in, and if the door was locked they'd just knock really loudly instead. I wanted a way to show that I'm busy so they'd leave me alone, and this is what I came up with.
 
 ---
 
 ## How it works
 
-1. The sign is asleep nearly all the time. E ink only needs power when the picture changes, so the picture stays there even when it is turned off.
-2. You press **Edit**. The ESP32 wakes up, joins your Wi-Fi and shows a QR code.
-3. You scan the code with your phone and a page opens.
-4. You pick a status, type something, choose a photo or draw, then press "Put it on the door".
-5. The screen blinks for a few seconds and your new sign is there.
+1. The sign is asleep nearly all the time. E-ink only uses power when the picture changes, so your sign stays up even when it's turned off.
+2. When you press **Edit**, the ESP32 wakes up, joins your Wi-Fi and shows a QR code.
+3. Scan the code with your phone and a page opens.
+4. Pick a status, type something, choose a photo or draw, then press "Put it on the door".
+5. The screen blinks for a few seconds, and there's your new sign.
 6. After 3 minutes it goes back to sleep.
 
-**Next** and **Back** work without Wi-Fi or a phone. It can save  like around 24 signs.
+**Next** and **Back** don't need Wi-Fi or a phone. It can save around 24 signs.
 
 ---
 
@@ -90,19 +84,18 @@ I was tired of always getting interrupted. People always barged in, and if it wa
 
 ## Parts list
 
-**BOM with out links**
+**What you need (no links)**
 
 | Part | How many |
 |---|---|
-|  PCB 2 layers, 1.6 mm thick | 1 |
-| Waveshare 7.5 inch e paper V2 screen, black and white | 1 |
-| Flat 3.7 V LiPo battery, about 2000 mAh, max size = 50 x 60 x 6.5 mm, **should have built-in protection** and a JST PH 2pin plug | 1 |
+| PCB, 2 layers, 1.6 mm thick | 1 |
+| Waveshare 7.5 inch e-paper V2 screen, black and white | 1 |
+| Flat 3.7 V LiPo battery, about 2000 mAh, max size 50 x 60 x 6.5 mm, with a JST PH 2-pin plug. **It should have built-in protection** | 1 |
 | M2 heat-set inserts, 3.6 mm wide x 3 mm long | 8 |
-| M2 x 6 pan head screws (for the pcb) | 4 |
+| M2 x 6 pan head screws (for the PCB) | 4 |
 | M2 x 8 countersunk screws (for the back cover) | 4 |
 | Command picture hanging strips | 4 pairs |
-| Thin double-sided foam tape, for the battery | a bit , like a strip or 2 |
-
+| Thin double-sided foam tape (for the battery) | a strip or two |
 
 **Parts on the PCB**
 
@@ -148,22 +141,22 @@ All the resistors are 0603 except R14.
 
 ### 1. Solder the PCB
 
-1. Solder the PCB in order of height, shortest first:
-   - The resistors first
-   - The small chips next: U2, U3, U4, Q1 and Q2
-   - Then the capacitors, the diodes, the LED and L1
-   - Then the switches
-   - Lastly J3, J1, U1 and J2
-2. Check the direction of the diodes, the LED and the chips before you solder them for teh polarity.
+1. Start with the shortest parts and work up:
+   - Resistors
+   - Small chips: U2, U3, U4, Q1 and Q2
+   - Capacitors, diodes, the LED and L1
+   - Switches
+   - J3, J1, U1 and J2 last
+2. Before you solder the diodes, the LED and the chips, check they're the right way round.
 3. U1 has a big pad underneath, so solder paste with a hot plate or hot air is much easier than an iron. It also helps with the tiny pins on J3 and J1.
 4. Clean the board with isopropyl alcohol and let it dry.
-5. Look for solder bridges, mainly on J3 and J1. Then use a multimeter to check there is no short across C1, C2 or C5.
+5. Look for solder bridges, mainly on J3 and J1. Then use a multimeter to check there's no short across C1, C2 or C5.
 
 ### 2. Flash and test it
 
-Do this before it goes in the case, as you can't reach the Boot and Reset buttons afterwards.
+Do this before the board goes in the case, because you can't reach Boot and Reset afterwards.
 
-1. With no battery and no screen attached, plug in USB-C and turn the slide switch on. Check that you get about 3.3 V across C5. If you don't, or something gets hot, unplug it.
+1. With no battery and no screen attached, plug in USB-C and turn the slide switch on. You should get about 3.3 V across C5. If you don't, or something gets hot, unplug it.
 2. Hold **Boot**, tap **Reset**, then let go of Boot.
 3. Open https://espressif.github.io/esptool-js/ in Chrome or Edge on a computer and connect to the board.
 4. Set the flash address to `0x0`, choose `door-sign-install.bin` and program it. Tap **Reset** when it's done.
@@ -173,41 +166,39 @@ Do this before it goes in the case, as you can't reach the Boot and Reset button
 
 ### 3. Prepare the enclosure
 
-- Get the 3D printed case and add the heat-set inserts with a soldering iron. 4 go in the far corners of the front frame, and the other 4 go in the short posts with holes on the middle plate.
-- Push them in until they are flush with the top, and let them cool.
-- Test that the button caps slide freely in their holes. Sand them a bit if they don't.
+- Put the heat-set inserts into the 3D printed case with a soldering iron. 4 go in the far corners of the front frame, and the other 4 go in the short posts with holes on the middle plate.
+- Push them in until they're flush with the top, then let them cool.
+- Check that the button caps slide freely in their holes. If they stick, sand them a bit.
 
 ### 4. Final assembly
 
-1. Place the frame face down on a desk . Put your screen in it, picture side down, with the flat cable towards the button holes. Hold the glass by its edges, as it is thin and can crack.
-2. Place the middle plate on top of the screen's back, and bring the flat cable through the notch at the bottom.
-3. Add the 3 button caps to the button holes at the bottom, from the inside, so that the tips will press on the switches on the PCB.
-4. Attach the screen cable to J3 and close the latch. Then fold the PCB down onto its 4 posts. Don't crease the cable.
-5. Screw in the PCB with the four M2 x 6 screws. Press each button to check that it clicks.
-6. Stick the battery in its slot with the foam tape, and guide the wires out through the gap at the top. Keep the wires away from the posts so they don't get pinched.
+1. Put the frame face down on a desk. Lay the screen in it, picture side down, with the flat cable towards the button holes. Hold the glass by its edges, as it's thin and can crack.
+2. Place the middle plate on the back of the screen and bring the flat cable through the notch at the bottom.
+3. Put the 3 button caps into their holes from the inside, so the tips will press on the switches on the PCB.
+4. Attach the screen cable to J3 and close the latch, then fold the PCB down onto its 4 posts. Don't crease the cable.
+5. Screw the PCB down with the four M2 x 6 screws. Press each button to check that it clicks.
+6. Stick the battery in its slot with the foam tape and guide the wires out through the gap at the top. Keep them away from the posts so they don't get pinched.
 7. **Check the battery plug with a multimeter before you plug it in.** Red (+) has to meet pin 1 of J2, and black (-) has to meet pin 2. Not all batteries are wired the same way, and a backwards one can catch fire.
 8. Turn the slide switch off, plug the battery into J2, then turn it on and check that everything works.
-9. Place the back cover on and screw it shut with the four M2 x 8 screws. If it doesn't sit flat, something is trapped, so don't force it.
-10. Stick it to your door with the strips. 
+9. Put the back cover on and screw it shut with the four M2 x 8 screws. If it doesn't sit flat, something is trapped, so don't force it.
+10. Stick it to your door with the strips, and you're done.
 
 ---
 
 ## How to use it
 
-| if you Do this | What happens |
+| Do this | What happens |
 |---|---|
 | Press **Next** or **Back** | Shows another saved sign |
 | Press **Edit** | Shows a QR code so you can change the sign from your phone |
-| Hold **Edit** for 5 seconds | Same, but on the signs own Wi Fi |
-| Hold **Next** and **Back** for 10 seconds | Forgets the Wi Fi and PIN, but keeps your signs |
+| Hold **Edit** for 5 seconds | Same, but on the sign's own Wi-Fi |
+| Hold **Next** and **Back** for 10 seconds | Forgets the Wi-Fi and PIN, but keeps your signs |
 | Slide switch | Turns it off. You need a pen tip to reach it, and the picture stays on the screen |
 
-**First time:** the sign makes its own Wi Fi and shows 2 QR codes. Scan the first one to join it and the second one to open the page. Then add your home Wi Fi in Settings ,it has to be 2.4 GHz. After that there is only one code to scan.
+**First time:** the sign makes its own Wi-Fi and shows 2 QR codes. Scan the first to join it and the second to open the page. Then add your home Wi-Fi in Settings (it has to be 2.4 GHz). After that there's only one code to scan.
 
-**Set a PIN** in Settings if you don't want other people changing your sign, as anyone can press Edit.
+**Set a PIN** in Settings if you don't want other people changing your sign, because anyone can press Edit.
 
 ---
 
-
-
-PS: An LLM was used to create the firmware.
+PS: I used an LLM to create the firmware.

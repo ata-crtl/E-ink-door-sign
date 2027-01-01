@@ -26,10 +26,8 @@ Onshape link = https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11
 - [Images and diagrams](#images-and-diagrams)
 - [Assembly instructions](#assembly-instructions)
   - [1. Solder the PCB](#1-solder-the-pcb)
-  - [2. Wind the coil](#2-wind-the-coil)
-  - [3. Prepare the enclosure](#3-prepare-the-enclosure)
-  - [4. Final assembly](#4-final-assembly)
-- [Safety precautions](#safety-precautions)
+  - [2. Prepare the enclosure](#3-prepare-the-enclosure)
+  - [3. Final assembly](#4-final-assembly)
 
 ---
 
@@ -39,7 +37,7 @@ Onshape link = https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11
 ---
 
 ## Why I built it
-I always saw lots of tutorials on youtube and always thought how cool they looked.So i thought why not build it, but most of the tutorials on youtube were either weak emps or were very vauge on how to build it.
+I was tired of always getting interrupted , people always barged in , if it was locked they knocked really loudly. so i thought of building this as a way for them to realise i'm busy , or doing something ect and leave me alone.
 
 ---
 ## How it works (in 30 secs)
@@ -67,14 +65,14 @@ I always saw lots of tutorials on youtube and always thought how cool they looke
   
   
   ## 3. Final assembly
-  1.place the frame face down on a desk place your screen in the insert
-  2.Place the mid plate on top of the screens back.
-  3.place the battery in its allotted slot and guide the wires out the top throu the hole for the wires.
+  1. place the frame face down on a desk place your screen in the insert
+  2. Place the mid plate on top of the screens back.
+  3. place the battery in its allotted slot and guide the wires out the top throu the hole for the wires.
   4. screw in the pcb to its slot
   5. add the button caps to the bottom where the button holes are in way that the button caps are pressing on the switches on the pcb
-  6.attach the screen cables and battery cables to the pcb
+  6. attach the screen cables and battery cables to the pcb
   7. flash the esp-32
-  8.place the back cover on and screw it shut
+  8. place the back cover on and screw it shut
 
   
   

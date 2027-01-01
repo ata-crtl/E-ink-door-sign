@@ -63,17 +63,9 @@ I kept getting interrupted. People would barge straight in, and if the door was 
 
 <img width="3296" height="2547" alt="image" src="https://github.com/user-attachments/assets/e4119dad-39c9-4721-bd9b-e4edea8b9c03" />
 
+<img width="1074" height="768" alt="image" src="https://github.com/user-attachments/assets/c4601168-a310-44e0-9fd9-5254af98f8db" />
+
 ![Uploading image.png…]()
-
-
-
-**Schematic**
-<!-- PHOTO: KiCad schematic -->
-*[ photo goes here ]*
-
-**The phone page**
-<!-- PHOTO: screenshot of the phone page -->
-*[ photo goes here ]*
 
 ---
 

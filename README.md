@@ -7,7 +7,7 @@
 
  **COMPLETE E-INK-door-sign**
 
-  This is a low energy,e ink door sign with a large screen{input size later} , it is thin and can be placed on any door using strips, also has 3 buttons to cycle throu the functions and turn it of. it can also be charged via usb-c.
+
 
 <img width="3296" height="2547" alt="image" src="https://github.com/user-attachments/assets/eed51b10-d255-41e6-8a4a-119645142b44" />
 
@@ -34,16 +34,7 @@ Onshape link = https://cad.onshape.com/documents/9c0e6497c5e8b6aa0d6c9122/w/af11
 ---
 
 ## What is this?
- A compact, battery powered device that creates a rapid magnetic field collapse,radiating an electro magnetic pulse strong enough to inter fere with nearby digital electronics.It is not a weapon.EDUCTIONAL  USE ONLY
-
-
-**KEY SPECS**
-|parameter|Value|
-|-------|--------|
-|Pulse voltage at coil|>200V|
-|Effective range |20-30cm(glitch)|
-|power supply|3s lipo(11.1v)|
-|Max fire time|2 seconds(thermal limit) more = you have 3 seconds to get out  :)|
+  This is a low energy,e ink door sign with a large screen{input size later} , it is thin and can be placed on any door using strips, also has 3 buttons to cycle throu the functions and turn it of. it can also be charged via usb-c.
 
 ---
 
@@ -52,95 +43,39 @@ I always saw lots of tutorials on youtube and always thought how cool they looke
 
 ---
 ## How it works (in 30 secs)
-- 1. A boost converter charges a bank of capacitors to 18V
-  2. A 555 timer generates a short pulse,when you press the button
-  3. That pulse drives a tc4420 gate driver which turns on the mosfet
-  4. Current builds up at the air core coil for like a millisecond
-  5. when the mosfet turns of the magnetic field collapses
-  6. This makes a voltage spike  which goes over 200v and radiates abroad band emp
+
 
 ---
 
 ## Images and diagrams
-<img width="842" height="512" alt="image" src="https://github.com/user-attachments/assets/0683ac77-e278-45a3-bb93-697576736c04" />
 
-<img width="3508" height="2480" alt="image" src="https://github.com/user-attachments/assets/1917ba87-788c-421b-bf67-e256973f7e6e" />
-<img width="806" height="586" alt="Screenshot 2026-05-26 195329" src="https://github.com/user-attachments/assets/3badfea9-b158-45d6-86af-9bccac53825d" />
-<img width="1220" height="788" alt="AISelect_20260712_214746_Samsung Notes" src="https://github.com/user-attachments/assets/9ed6b884-0744-4f29-b53d-5c1f2db606e3" />
-<img width="922" height="624" alt="AISelect_20260712_220100_Samsung Notes" src="https://github.com/user-attachments/assets/c6d4691a-2729-41fe-b804-66d0b13bca74" />
-
-<img width="1200" height="656" alt="AISelect_20260712_215529_Samsung Notes" src="https://github.com/user-attachments/assets/f2db7790-887b-41e2-9e18-52c435f99a3e" />
 ---
 ## Assembly instructions
-Get your pcb made, the gerber files are in the github.All components are marked on the pcb.
+
  ## 1. Solder the PCB
-1. solder in order of hight, solder in resistors(r1-r7),small ceramics(c1,c5,c7)
- - then u1,u2,u3
- - then d1,l1,j1,j2,j3,j4
- - capacitors,c2,c3,c4,c6 . mind the polarity
- - q1 mossfet last
-   
+1. solder the pcb , in order of the hight,
+ - The resistors first
+ - The capacitors and diodes next.
+ - Then the switches
+ - lastly J1,U1,J3,J2
+
   2.clean the board with isopropyl alcohol
-   
-## 2. Wind the coil
 
-- 1.Cut 40 cm of the 14awg magnet wire
-
-  2.find a 2cm diameter cylinder(pen.pipe ect)
-
-  3.wind 12 tight turns,make sure they touch
-
-  4.slide it of, wrap with electrical tape
-
-  5. leave  5cm at the end and strip the enamel and tin
-
-  6. twist the 2 leads together
-
-  7. measure resistance. should be 1-3 ohms . if lower add a 1 ohm resistor in series.
-
- ## 3. Prepare the enclosure
+ ## 2. Prepare the enclosure
   
-  -get the 3d printed case and line all the interior walls with copper foil other than the round emmesion  window at the front, cover the grills as well, but they are for heat dissapation.
+  -get the 3d printed case and add the heat-set inserts to the 4 far corners where there is a hole for them & to the four off center holes sticking out.
   
-  -overlap the foil and solder for continuity if needed
+  
+  ## 3. Final assembly
+  1.place the frame face down on a desk place your screen in the insert
+  2.Place the mid plate on top of the screens back.
+  3.place the battery in its allotted slot and guide the wires out the top throu the hole for the wires.
+  4. screw in the pcb to its slot
+  5. add the button caps to the bottom where the button holes are in way that the button caps are pressing on the switches on the pcb
+  6.attach the screen cables and battery cables to the pcb
+  7. flash the esp-32
+  8.place the back cover on and screw it shut
 
   
-  ` solder 1 piece of wire to the foil and the other end to j4 for gnd
   
-  ## 4. Final assembly
-  1.mount the coil inside the case using hot glue,keep the twisted leads pointing towards the pcb area.
- <img width="1277" height="462" alt="image" src="https://github.com/user-attachments/assets/ac0dc927-f4d5-4525-b168-e40f63494eda" />
-
-  2. place the battery in the top compartment , insert the heat set inserts , and screw the lid down, make sure the wires exit throught the bottom, slide on to the top of the case
-
-     
-  3.connect the  off board components.
- 
-  |Component A |Component B|
-  |------------|-----------|
-  |battery+|fuse|
-  |fuse|master switch|
-  |master switch|j2 pin 1 batt+(on pcb)|
-  |battery-|j2 pin 2 batt-(on pcb)|
-  |j3 pin 1 |one side of button|
-  |other side of button|j3 pin2|
-  |coil lead one side|j1|
-  |coil lead other side|j2|
- 
-  
-  4.place the pcb into the case and secure using the mounting holes ,use the m2 screws. 
-  5. place the heat set inserts and screw the case shut.
-  
------ 
-## Safety precautions
-
-. keep body and head 20-30 cm from emission window
-
-.always discharge the coil after use, do not touch the coil while on
-
-.do not use near pace makers , medical implants or sensitive lab equipment.
-
-.keep a class c fire extinguisher nearby.
-
-
 

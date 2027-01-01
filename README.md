@@ -1,6 +1,6 @@
 # E-ink door sign
 
-Sick of swapping the paper sign on your door, or of people walking in without knocking? This is an e-ink sign you can change from your phone in a few seconds. Put whatever you like on it, including a warning to anyone thinking of coming in.
+Do you get tired of people barging into your room ,annoying you or knocking a ton when its locked , i might have a solution.
 
 <!-- PHOTO: finished sign -->
 *[ photo goes here ]*

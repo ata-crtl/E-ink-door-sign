@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e9ece6">
+<title>Door sign</title>
+<style>
+:root{--wall:#e9ece6;--card:#fbfaf6;--ink:#232b27;--soft:#5b6761;--case:#7d9086;--case2:#6a7c73;--line:#cfd6cf;--cap:#e59a62;--go:#34483f;--paper:#f1efe8;--bad:#a5371f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--cap);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:8px;min-height:56px}
+header h1{font-size:18px;margin:0;flex:1}
+.quiet{border:0;background:none;padding:10px;min-height:44px;color:var(--go);font-weight:600;border-radius:10px}
+.batt{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.batt.low{color:var(--bad);font-weight:600}
+.sign{position:relative;margin:2px 0 16px}
+.case{background:var(--case);border-radius:5% / 7%;padding:3.6% 3.4% 8%;box-shadow:inset 0 0 0 2px var(--case2),0 10px 22px -12px #0006}
+#screen{display:block;width:100%;aspect-ratio:5/3;background:var(--paper);border-radius:3px;touch-action:auto}
+#screen.grab{touch-action:none;cursor:grab}#screen.pen{touch-action:none;cursor:crosshair}
+.caps{position:absolute;left:14%;bottom:-5px;display:flex;gap:3.6%;width:40%}
+.caps i{width:10px;height:5px;border-radius:0 0 3px 3px;background:var(--cap)}
+.say{min-height:24px;margin:0 0 12px;font-size:14px;color:var(--soft)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:#dbe1da;border-radius:12px;padding:3px;margin-bottom:16px}
+nav button{border:0;background:none;border-radius:10px;min-height:44px;padding:0 2px;font-size:15px;font-weight:600;color:var(--soft)}
+nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+section[hidden],[hidden]{display:none!important}
+label,.label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.first{margin-top:0}
+input[type=text],input[type=password],textarea,select{width:100%;padding:11px 12px;border:1px solid #b9c3bb;border-radius:10px;background:var(--card);min-height:46px}
+textarea{min-height:104px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--go);height:32px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.btn{border:1px solid #b9c3bb;background:var(--card);border-radius:10px;min-height:44px;padding:8px 14px;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--wall);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:3}
+.bar .wrap{display:flex;gap:10px}
+.bar button{flex:1;min-height:52px;border-radius:12px;font-weight:700}
+.go{background:var(--go);color:#fff;border:0;flex:1.6!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:2px solid transparent;background:var(--card);border-radius:12px;padding:8px;text-align:left;min-width:0}
+.tile canvas{width:100%;aspect-ratio:5/3;display:block;background:var(--paper);border-radius:5px;border:1px solid var(--line)}
+.tile span{display:block;padding:7px 2px 2px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{display:block;padding:0 2px;color:var(--soft);font-size:13px;min-height:19px}
+.tile[aria-pressed=true]{border-color:var(--go)}
+.cover{position:fixed;inset:0;background:var(--wall);z-index:9;display:grid;place-items:center;padding:24px;text-align:center}
+.cover>div{max-width:340px;width:100%}.cover h2{font-size:22px;margin:0 0 8px}.cover p{margin:0 0 18px;color:var(--soft)}
+.cover input{text-align:center;font-size:24px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.cover .go{width:100%;min-height:50px;border-radius:12px;font-weight:700}
+.row input[type=text]{flex:1 1 0;min-width:0;width:auto}
+.err.fine{color:var(--go)}
+.err{color:var(--bad);font-weight:600;min-height:22px;font-size:14px;margin:8px 0 0}
+#set h2{font-size:17px;margin:28px 0 4px}#set h2:first-of-type{margin-top:4px}
+.sw{display:flex;gap:12px;align-items:center;margin:10px 0;font-weight:600;font-size:15px;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--go)}
+@media (prefers-reduced-motion:no-preference){.tile,.chips button,nav button{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Door sign</h1><span class="batt" id="batt"></span><button class="quiet" id="gear">Settings</button><button class="quiet" id="done">Done</button></header>
+  <main id="main">
+    <div class="sign"><div class="case"><canvas id="screen" width="800" height="480" role="img" aria-label="How the sign will look"></canvas></div><div class="caps" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <p class="say" id="say" role="status"></p>
+    <nav role="tablist" aria-label="What to put on the sign">
+      <button role="tab" data-tab="saved">Saved</button><button role="tab" data-tab="status">Status</button><button role="tab" data-tab="words">Words</button><button role="tab" data-tab="photo">Photo</button><button role="tab" data-tab="draw">Draw</button>
+    </nav>
+
+    <section id="saved"><div class="grid" id="tiles"></div>
+      <div id="tools" hidden>
+        <label for="rename">Name</label>
+        <div class="row"><input type="text" id="rename" maxlength="40" style="flex:1;width:auto"><button class="btn" id="doRename">Rename</button></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="earlier">Move earlier</button><button class="btn" id="later">Move later</button><button class="btn" id="drawOn">Draw on it</button><button class="btn" id="del" style="color:var(--bad)">Delete</button></div>
+        <p class="hint">Next and Back on the door go through the signs in this order.</p>
+      </div>
+    </section>
+
+    <section id="status" hidden>
+      <div class="label first">Status</div><div class="chips" id="states"></div>
+      <label for="stText">Words</label><input type="text" id="stText" maxlength="60">
+      <div class="two"><div><label for="stName">Name</label><input type="text" id="stName" maxlength="30" placeholder="Whose room?"></div><div><label for="stNote">Small line</label><input type="text" id="stNote" maxlength="60" placeholder="Back at 5:30"></div></div>
+    </section>
+
+    <section id="words" hidden>
+      <label class="first" for="wText">Your message</label><textarea id="wText" maxlength="400" placeholder="Type anything. It grows to fill the sign."></textarea>
+      <div class="label">Line up</div><div class="chips" id="align"><button data-v="left">Left</button><button data-v="center">Centre</button><button data-v="right">Right</button></div>
+    </section>
+
+    <div id="look" hidden>
+      <div class="label">Lettering</div><div class="chips" id="fonts"></div>
+    </div>
+
+    <section id="photo" hidden>
+      <input type="file" id="file" accept="image/*" hidden><div class="row"><button class="btn" id="pick">Choose a photo</button><button class="btn" id="turn" disabled>Turn</button></div>
+      <div id="photoTools" hidden>
+        <p class="hint">Drag the photo on the sign to move it.</p>
+        <label for="zoom">Size</label><input type="range" id="zoom" min="100" max="400" value="100">
+        <div class="two"><div><label for="light">Brightness</label><input type="range" id="light" min="-100" max="100" value="0"></div><div><label for="contrast">Contrast</label><input type="range" id="contrast" min="-100" max="100" value="20"></div></div>
+        <div class="label">Shading</div><div class="chips" id="shade"><button data-v="dots">Dots</button><button data-v="solid">Solid</button></div>
+      </div>
+      <p class="hint" id="photoHint">If choosing a photo does nothing, open this page in Safari or Chrome.</p>
+    </section>
+
+    <section id="draw" hidden>
+      <div class="label first">Draw on the sign with your finger</div>
+      <div class="chips" id="pen"><button data-v="black">Pen</button><button data-v="white">Rubber</button></div>
+      <label for="size">Thickness</label><input type="range" id="size" min="3" max="60" value="10">
+      <div class="row" style="margin-top:8px"><button class="btn" id="undo">Undo</button><button class="btn" id="wipe">Clear</button></div>
+    </section>
+    <label class="sw" id="swapRow" hidden><input type="checkbox" id="swap"> White on black</label>
+  </main>
+
+  <main id="set" hidden>
+    <h2>Wi-Fi</h2><p class="hint" id="wifiNow"></p>
+    <label for="ssid">Home Wi-Fi</label><div class="row"><input type="text" id="ssid" list="nets" maxlength="32" autocomplete="off" autocapitalize="off" style="flex:1;width:auto"><button class="btn" id="scan">Look for it</button></div><div class="chips" id="nets2" style="margin-top:10px"></div>
+    <label for="wpass">Password</label><input type="password" id="wpass" maxlength="64" autocomplete="off">
+    <div class="row" style="margin-top:12px"><button class="btn" id="join">Connect</button></div><p class="err" id="wifiErr" role="status"></p>
+    <h2>PIN</h2><p class="hint">Asked for after scanning, so nobody else at the door can change the sign. Leave it empty for no PIN.</p>
+    <label for="pin">4 to 8 digits</label><div class="row"><input type="text" inputmode="numeric" id="pin" maxlength="8" autocomplete="off" style="flex:1;width:auto"><button class="btn" id="savePin">Save PIN</button></div><p class="err" id="pinErr" role="status"></p>
+    <h2>Sign</h2>
+    <label for="awake">Goes to sleep after</label><select id="awake"><option value="1">1 quiet minute</option><option value="2">2 quiet minutes</option><option value="3">3 quiet minutes</option><option value="5">5 quiet minutes</option><option value="10">10 quiet minutes</option></select>
+    <label class="sw"><input type="checkbox" id="flip"> Turn the picture upside down</label>
+    <h2>Update</h2><p class="hint" id="ver"></p>
+    <input type="file" id="bin" accept=".bin" hidden><div class="row" style="margin-top:12px"><button class="btn" id="upd">Choose an update file</button></div><p class="err" id="updErr" role="status"></p>
+  </main>
+</div>
+<div class="bar" id="bar"><div class="wrap"><button class="btn" id="keep">Save for later</button><button class="go" id="show">Put it on the door</button></div></div>
+<div class="cover" id="cover" hidden><div><h2 id="cTitle"></h2><p id="cText"></p><form id="cForm"><input type="text" id="cIn" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="go">Open</button></form><p class="err" id="cErr" role="alert"></p></div></div>
+<script>
+'use strict';
+const W=800,H=480,$=i=>document.getElementById(i),el=(t,p)=>Object.assign(document.createElement(t),p);
+const sheet=(w=W,h=H)=>{const c=el('canvas',{width:w,height:h});return [c,c.getContext('2d',{willReadFrequently:true})]};
+const keepIn=(s,k,v)=>{try{return v===undefined?s.getItem(k):s.setItem(k,v)}catch(e){return null}};
+
+/* ---------- making a picture ---------- */
+const FONTS={Clean:'system-ui,-apple-system,Roboto,"Segoe UI",sans-serif',Round:'ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,Quicksand,Poppins,system-ui,sans-serif',Book:'Georgia,"Noto Serif","Times New Roman",serif',Typed:'ui-monospace,"Roboto Mono","Courier New",monospace'};
+const ICONS={ // in a 100 x 100 box. s: lines, f: filled
+ door:{s:'M22 92V10h48v82M10 92h80M70 22l14 8v62',f:'M58 50a4 4 0 1 0 8 0a4 4 0 1 0-8 0'},
+ book:{s:'M50 24C40 14 24 13 8 16v62c16-3 32-2 42 8c10-10 26-11 42-8V16c-16-3-32-2-42 8v62M20 34q10-1 18 3M20 50q10-1 18 3M80 34q-10-1-18 3M80 50q-10-1-18 3'},
+ moon:{f:'M62 8A44 44 0 1 0 92 66A36 36 0 0 1 62 8M78 14l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4z'},
+ call:{f:'M28 8c-8 2-18 10-18 22c0 32 28 60 60 62c12 0 20-10 22-18c0-3-1-5-4-6l-18-9c-3-1-5-1-7 2l-7 9c-14-6-20-12-26-26l9-7c3-2 3-4 2-7l-9-18c-1-3-2-4-4-4z'},
+ stop:{s:'M50 7a43 43 0 1 0 .1 0',f:'M22 42h56v16H22z'},
+ bell:{s:'M50 12c-20 0-27 15-27 33c0 19-6 25-11 31h76c-5-6-11-12-11-31c0-18-7-33-27-33zM50 12V5',f:'M39 82a11 11 0 0 0 22 0z'},
+ cup:{s:'M16 38h54v30c0 12-8 20-20 20H36c-12 0-20-8-20-20zM70 46h8c16 0 16 24 0 24h-8M30 26c-5-7 5-9 0-17M45 26c-5-7 5-9 0-17M60 26c-5-7 5-9 0-17'},
+ out:{s:'M56 14H14v72h42M36 50h54M72 31l19 19l-19 19'}};
+const STATES=[['Come in','door'],['Please knock','bell'],['Studying','book'],['Sleeping','moon'],['On a call','call'],['Do not disturb','stop'],['Back soon','cup'],['Out','out']];
+function icon(g,name,x,y,size,ink){const i=ICONS[name];g.save();g.translate(x,y);g.scale(size/100,size/100);g.strokeStyle=g.fillStyle=ink;g.lineWidth=7;g.lineCap=g.lineJoin='round';if(i.s)g.stroke(new Path2D(i.s));if(i.f)g.fill(new Path2D(i.f));g.restore()}
+function wrap(g,text,w){const out=[];for(const para of text.split('\n')){let line='';for(const word of para.split(/\s+/)){const t=line?line+' '+word:word;if(line&&g.measureText(t).width>w){out.push(line);line=word}else line=t}out.push(line)}return out}
+// The largest lettering that fits the box, without breaking a word unless it has to.
+function fitText(g,text,x,y,w,h,{font,weight=700,align='center',max=230,min=18,valign='middle'}){
+ let lo=min,hi=max,best=null;
+ while(lo<=hi){const s=(lo+hi)>>1;g.font=`${weight} ${s}px ${font}`;const lines=wrap(g,text,w),lh=s*1.14;if(lines.length*lh<=h&&lines.every(l=>g.measureText(l).width<=w)){best={s,lines,lh};lo=s+1}else hi=s-1}
+ if(!best){const s=min;g.font=`${weight} ${s}px ${font}`;const lh=s*1.14,n=Math.floor(h/lh);best={s,lh,lines:wrap(g,text,w).slice(0,n)}}
+ g.font=`${weight} ${best.s}px ${font}`;g.textAlign=align;g.textBaseline='alphabetic';
+ const tx=align==='left'?x:align==='right'?x+w:x+w/2,total=best.lines.length*best.lh;let ty=valign==='top'?y:y+(h-total)/2;
+ for(const l of best.lines){g.fillText(l,tx,ty+best.s*.92,w);ty+=best.lh}
+ return best}
+function paintStatus(g,o){const ink=o.swap?'#fff':'#000',bg=o.swap?'#000':'#fff',font=FONTS[o.font];g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=ink;
+ const has=o.icon&&ICONS[o.icon],x=has?300:48,w=has?452:W-96,al=has?'left':'center';if(has)icon(g,o.icon,50,136,208,ink);
+ let top=40,bottom=H-40;
+ if(o.name){fitText(g,o.name,x,36,w,64,{font,weight:600,align:al,max:42,valign:'top'});top=104}
+ if(o.note){g.fillRect(al==='left'?x:W/2-60,H-112,120,5);fitText(g,o.note,x,H-98,w,62,{font,weight:600,align:al,max:36});bottom=H-124}
+ fitText(g,o.text||' ',x,top,w,bottom-top,{font,weight:800,align:al,max:170})}
+function paintWords(g,o){g.fillStyle=o.swap?'#000':'#fff';g.fillRect(0,0,W,H);g.fillStyle=o.swap?'#fff':'#000';fitText(g,o.text||' ',36,28,W-72,H-56,{font:FONTS[o.font],weight:700,align:o.align,max:240})}
+// Grey to black and white. Returns 48,000 bytes: one bit for each dot, 1 is black.
+function toBits(g,{dots=false,light=0,contrast=0,swap=false}={}){
+ const d=g.getImageData(0,0,W,H).data,n=W*H,v=new Float32Array(n),k=contrast>=0?1+contrast/40:1+contrast/130;
+ for(let i=0;i<n;i++){const a=d[i*4+3]/255,l=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)*a+255*(1-a);v[i]=(l-128)*k+128+light*1.1}
+ const bits=new Uint8Array(n/8);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,black=v[i]<128;
+  if(dots){const e=(Math.max(-60,Math.min(315,v[i]))-(black?0:255))/16;if(x<W-1)v[i+1]+=e*7;if(y<H-1){if(x)v[i+W-1]+=e*3;v[i+W]+=e*5;if(x<W-1)v[i+W+1]+=e}}
+  if(black!==swap)bits[i>>3]|=128>>(i&7)}
+ return bits}
+function showBits(bits,canvas){const [c,g]=sheet(),im=g.createImageData(W,H),p=new Uint32Array(im.data.buffer);for(let i=0;i<p.length;i++)p[i]=bits[i>>3]&(128>>(i&7))?0xff26211f:0xffe8eff1;g.putImageData(im,0,0);const t=canvas.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(c,0,0,canvas.width,canvas.height)}
+
+/* ---------- talking to the sign ---------- */
+const auth={code:'',pass:''};
+async function call(path,{body,form,raw,wait=12000}={}){
+ const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),wait),o={signal:stop.signal,cache:'no-store',headers:{'X-Code':auth.code,'X-Pass':auth.pass}};
+ if(form){o.method='POST';o.body=new URLSearchParams(form)}else if(body){o.method='POST';o.body=body;o.headers['Content-Type']='application/octet-stream'}
+ try{const r=await fetch(path,o);if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).error||'Something went wrong.');e.status=r.status;throw e}return raw?new Uint8Array(await r.arrayBuffer()):await r.json()}finally{clearTimeout(timer)}}
+const post=(path,form={})=>call(path,{form});
+
+/* ---------- the page ---------- */
+const view={tab:'saved',font:'Clean',align:'center',swap:false,icon:'door',pen:'black',shade:'dots',pick:0};
+let state=null,bits=null,photo=null,pics=new Map(),lost=0,used=Date.now(),sent=0,ended=false;
+const [workC,work]=sheet(),[drawC,ink]=sheet();ink.fillStyle='#fff';ink.fillRect(0,0,W,H);let undos=[],drawn=false;
+const say=t=>{$('say').textContent=t};
+const press=(box,v)=>{for(const b of $(box).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+function render(){
+ const t=view.tab;
+ if(t==='saved'){bits=pics.get(view.pick)||null}
+ else if(t==='status'){paintStatus(work,{text:$('stText').value.trim(),name:$('stName').value.trim(),note:$('stNote').value.trim(),icon:view.icon,font:view.font,swap:view.swap});bits=toBits(work)}
+ else if(t==='words'){paintWords(work,{text:$('wText').value.trim(),align:view.align,font:view.font,swap:view.swap});bits=toBits(work)}
+ else if(t==='photo'){work.fillStyle='#fff';work.fillRect(0,0,W,H);if(photo){const s=Math.max(W/photo.c.width,H/photo.c.height)*$('zoom').value/100,w=photo.c.width*s,h=photo.c.height*s;photo.x=Math.max(W-w,Math.min(0,photo.x));photo.y=Math.max(H-h,Math.min(0,photo.y));work.imageSmoothingQuality='high';work.drawImage(photo.c,photo.x,photo.y,w,h);bits=toBits(work,{dots:view.shade==='dots',light:+$('light').value,contrast:+$('contrast').value,swap:view.swap})}else bits=null}
+ else bits=toBits(ink,{swap:view.swap});
+ showBits(bits||new Uint8Array(W*H/8),$('screen'));buttons()}
+function ready(){const t=view.tab;return !!bits&&(t!=='status'||!!$('stText').value.trim())&&(t!=='words'||!!$('wText').value.trim())&&(t!=='draw'||drawn)}
+function buttons(){const on=state&&view.tab==='saved'&&view.pick===state.current;$('keep').hidden=view.tab==='saved';$('show').disabled=!ready()||(state&&state.busy)||on;$('keep').disabled=!ready();$('show').textContent=state&&state.busy?'Drawing on the door…':on?'On the door now':'Put it on the door'}
+let soon=0;const later=()=>{cancelAnimationFrame(soon);soon=requestAnimationFrame(render)};
+function open(tab){view.tab=tab;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}
+ $('look').hidden=tab!=='status'&&tab!=='words';$('swapRow').hidden=tab==='saved';$('screen').className=tab==='photo'&&photo?'grab':tab==='draw'?'pen':'';say('');render()}
+function tiles(){const box=$('tiles');box.textContent='';for(const s of state.signs){const b=el('button',{className:'tile'}),c=el('canvas',{width:300,height:180}),n=el('span',{textContent:s.name}),m=el('small',{textContent:s.id===state.current?'On the door':''});b.append(c,n,m);b.setAttribute('aria-pressed',s.id===view.pick);b.onclick=()=>{view.pick=s.id;tiles();render()};box.append(b);if(pics.has(s.id))showBits(pics.get(s.id),c)}
+ const s=state.signs.find(s=>s.id===view.pick);$('tools').hidden=!s;if(s&&document.activeElement!==$('rename'))$('rename').value=s.name;const i=state.signs.indexOf(s);$('earlier').disabled=i<1;$('later').disabled=i>=state.signs.length-1;$('del').disabled=state.signs.length<2}
+let fetching=false;
+async function pictures(){if(fetching)return;fetching=true;try{for(const s of [...state.signs].sort((a,b)=>(b.id===view.pick)-(a.id===view.pick)))if(!pics.has(s.id)){pics.set(s.id,await call('/api/sign?id='+s.id,{raw:true}));tiles();if(s.id===view.pick)render()}}catch(e){trouble(e)}finally{fetching=false}}
+function apply(s){const first=!state;state=s;if(first||!s.signs.some(x=>x.id===view.pick))view.pick=s.current;const b=s.battery;$('batt').textContent=b.mv<2500?'':b.percent+'%';$('batt').title='Battery';$('batt').className='batt'+(b.percent<15?' low':'');
+ $('wifiNow').textContent=s.wifi.own?'Your phone is on the sign’s own Wi-Fi. Add your home Wi-Fi and it will use that next time.':`The sign is on ${s.wifi.name}.`;$('ver').textContent='This sign has version '+s.version+'.';
+ if(first){$('awake').value=s.awake;$('flip').checked=s.flip;$('ssid').value=s.wifi.saved;$('pin').placeholder=s.pin?'A PIN is set':'No PIN'}
+ $('wifiErr').classList.toggle('fine',s.wifi.try!=='failed');if(s.wifi.try==='failed')$('wifiErr').textContent='That didn’t connect. Check the name and password. It needs 2.4 GHz Wi-Fi.';if(s.wifi.try==='ok')$('wifiErr').textContent='Connected and saved. The sign uses it from next time.';if(s.wifi.try==='trying')$('wifiErr').textContent='Trying…';
+ tiles();buttons();pictures()}
+async function refresh(){try{const s=await call('/api/state',{wait:6000});lost=0;apply(s);return true}catch(e){trouble(e);return false}}
+function trouble(e){if(ended)return;if(e.status===401)return ask(e.message);if(e.status){say(e.message);return}if(++lost>=(state&&state.wifi.try==='trying'?14:3))asleep()}
+function asleep(){ended=true;cover('The sign is asleep','Press Edit on the door, then scan the new code.',false)}
+function cover(title,text,form){$('cTitle').textContent=title;$('cText').textContent=text;$('cForm').hidden=!form;$('cErr').textContent='';$('cover').hidden=false;if(form){$('cIn').value='';$('cIn').focus()}}
+let asking='';
+function ask(what){if(asking===what&&!$('cover').hidden)return;asking=what;if(what==='pin'){cover('Enter your PIN','',true);$('cIn').inputMode='numeric';$('cIn').type='password'}else{cover('Type the code','It’s the 6 letters and numbers on the sign.',true);$('cIn').inputMode='text';$('cIn').type='text'}}
+$('cForm').onsubmit=async e=>{e.preventDefault();const v=$('cIn').value.trim();try{if(asking==='pin'){auth.pass=(await post('/api/login',{pin:v})).pass}else{auth.code=v.toUpperCase()}
+  const s=await call('/api/state');keepIn(sessionStorage,'code',auth.code);keepIn(sessionStorage,'pass',auth.pass);asking='';$('cover').hidden=true;apply(s);render()}
+ catch(x){if(x.status===401&&x.message!==asking){ask(x.message)}else $('cErr').textContent=x.status===401?'That code isn’t right.':x.message}};
+async function act(fn,words){try{await fn();if(words)say(words);return await refresh()}catch(e){if(e.status)say(e.message);trouble(e);return false}}
+const nameFor=()=>({status:$('stText').value.trim(),words:$('wText').value.trim().split('\n')[0],photo:'Photo',draw:'Drawing'})[view.tab].slice(0,40);
+async function send(show){const mine=bits.slice();say(show?'Sending…':'Saving…');$('show').disabled=$('keep').disabled=true;
+ try{const r=await call(`/api/sign?show=${show?1:0}&name=${encodeURIComponent(nameFor())}`,{body:mine,wait:25000});pics.set(r.id,mine);view.pick=r.id;say(show?'It’s on its way. The screen blinks for a few seconds.':'Saved. Find it under Saved.');await refresh()}
+ catch(e){say(e.status?e.message:'It didn’t send. Stay near the door and try again.');buttons()}}
+$('keep').onclick=()=>send(false);
+$('show').onclick=()=>view.tab==='saved'?act(()=>post('/api/show',{id:view.pick}),'It’s on its way. The screen blinks for a few seconds.'):send(true);
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(t)open(t)};
+for(const [name,ic] of STATES){const b=el('button',{textContent:name});b.dataset.v=ic;b.onclick=()=>{view.icon=ic;$('stText').value=name;press('states',ic);later()};$('states').append(b)}
+for(const f in FONTS){const b=el('button',{textContent:f});b.dataset.v=f;b.style.fontFamily=FONTS[f];$('fonts').append(b)}
+const choose=(box,key)=>{press(box,view[key]);$(box).onclick=e=>{const v=e.target.dataset.v;if(v){view[key]=v;press(box,v);later()}}};
+choose('fonts','font');choose('align','align');choose('pen','pen');choose('shade','shade');
+$('stText').value='Come in';$('stName').value=keepIn(localStorage,'name')||'';press('states','door');
+for(const i of ['stText','stNote','wText','zoom','light','contrast'])$(i).oninput=later;
+$('stName').oninput=()=>{keepIn(localStorage,'name',$('stName').value);later()};
+$('swap').onchange=()=>{view.swap=$('swap').checked;later()};
+$('doRename').onclick=()=>act(()=>post('/api/rename',{id:view.pick,name:$('rename').value}),'Renamed.');
+$('earlier').onclick=()=>act(()=>post('/api/move',{id:view.pick,by:-1}));$('later').onclick=()=>act(()=>post('/api/move',{id:view.pick,by:1}));
+let sure=0;$('del').onclick=()=>{const b=$('del');if(Date.now()-sure>4000){sure=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete'},4000);return}sure=0;b.textContent='Delete';const id=view.pick;act(()=>post('/api/delete',{id}),'Deleted.').then(()=>{pics.delete(id);render()})};
+$('drawOn').onclick=()=>{const b=pics.get(view.pick);if(!b)return;remember();const im=ink.createImageData(W,H);for(let i=0;i<W*H;i++){const v=b[i>>3]&(128>>(i&7))?0:255;im.data.set([v,v,v,255],i*4)}ink.putImageData(im,0,0);drawn=true;view.swap=$('swap').checked=false;open('draw')};
+/* photo */
+$('pick').onclick=()=>$('file').click();
+function setPhoto(c){photo={c,x:0,y:0};const s=Math.max(W/c.width,H/c.height);photo.x=(W-c.width*s)/2;photo.y=(H-c.height*s)/2;$('zoom').value=100;$('photoTools').hidden=false;$('photoHint').hidden=true;$('turn').disabled=false;open('photo')}
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),[c,g]=sheet(Math.max(1,Math.round(i.naturalWidth*s)),Math.max(1,Math.round(i.naturalHeight*s)));g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);setPhoto(c)};i.onerror=()=>{URL.revokeObjectURL(u);say('Your phone can’t open that photo. Try a JPG or PNG.')};i.src=u};
+$('turn').onclick=()=>{const o=photo.c,[c,g]=sheet(o.height,o.width);g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(o,0,0);setPhoto(c)};
+/* fingers on the sign */
+const at=e=>{const r=$('screen').getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const remember=()=>{const [c,g]=sheet();g.drawImage(drawC,0,0);undos.push({c,drawn});if(undos.length>12)undos.shift()};
+let finger=null;
+$('screen').onpointerdown=e=>{if(finger||(view.tab!=='draw'&&!(view.tab==='photo'&&photo)))return;e.preventDefault();$('screen').setPointerCapture(e.pointerId);finger={id:e.pointerId,p:at(e)};if(view.tab==='draw'){remember();drawn=true;stroke(finger.p,finger.p)}};
+$('screen').onpointermove=e=>{if(!finger||finger.id!==e.pointerId)return;const all=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of all.length?all:[e]){const p=at(q);if(view.tab==='draw')stroke(finger.p,p);else if(photo){photo.x+=p[0]-finger.p[0];photo.y+=p[1]-finger.p[1]}finger.p=p}later()};
+$('screen').onpointerup=$('screen').onpointercancel=()=>{finger=null};
+function stroke(a,b){ink.strokeStyle=view.pen==='black'?'#000':'#fff';ink.lineWidth=+$('size').value;ink.lineCap=ink.lineJoin='round';ink.beginPath();ink.moveTo(...a);ink.lineTo(b[0]+.01,b[1]);ink.stroke();later()}
+$('undo').onclick=()=>{const u=undos.pop();if(u){ink.drawImage(u.c,0,0);drawn=u.drawn;later()}};
+$('wipe').onclick=()=>{remember();ink.fillStyle='#fff';ink.fillRect(0,0,W,H);drawn=false;later()};
+/* settings */
+$('gear').onclick=()=>{const on=$('set').hidden;$('set').hidden=!on;$('main').hidden=on;$('bar').hidden=on;$('gear').textContent=on?'Back':'Settings';scrollTo(0,0)};
+$('scan').onclick=async()=>{const b=$('scan');b.disabled=true;b.textContent='Looking…';$('wifiErr').textContent='';try{const list=await call('/api/wifi',{wait:20000}),box=$('nets2');box.textContent='';for(const n of list){const c=el('button',{textContent:n});c.onclick=()=>{$('ssid').value=n;$('wpass').focus()};box.append(c)}if(!list.length)$('wifiErr').textContent='I can’t see any. Type its name instead.'}catch(e){$('wifiErr').textContent=e.status?e.message:'That didn’t work. Try again.'}b.disabled=false;b.textContent='Look for it'};
+$('join').onclick=async()=>{$('wifiErr').textContent='Trying…';try{await post('/api/wifi',{name:$('ssid').value,password:$('wpass').value})}catch(e){if(e.status)$('wifiErr').textContent=e.message}};
+$('savePin').onclick=async()=>{const v=$('pin').value.trim();try{const r=await post('/api/settings',{pin:v});auth.pass=r.pass;keepIn(sessionStorage,'pass',r.pass);$('pin').value='';$('pin').placeholder=v?'A PIN is set':'No PIN';$('pinErr').classList.add('fine');$('pinErr').textContent=v?'PIN saved.':'PIN removed.'}catch(e){$('pinErr').classList.remove('fine');$('pinErr').textContent=e.status?e.message:'That didn’t save. Try again.'}};
+$('awake').onchange=()=>act(()=>post('/api/settings',{awake:$('awake').value}));
+$('flip').onchange=()=>act(()=>post('/api/settings',{flip:$('flip').checked?1:0}));
+$('upd').onclick=()=>$('bin').click();
+$('bin').onchange=async()=>{const f=$('bin').files[0];$('bin').value='';if(!f)return;$('updErr').classList.add('fine');$('updErr').textContent='Updating. Keep this page open and don’t switch the sign off…';$('upd').disabled=true;try{await call('/api/update',{body:f,wait:180000});$('updErr').textContent='Updated. The sign restarts and shows a new code to scan.';ended=true}catch(e){$('updErr').classList.remove('fine');$('updErr').textContent=e.status?e.message:'The update didn’t finish. The old version is still there.'}$('upd').disabled=false};
+$('done').onclick=async()=>{ended=true;try{await post('/api/done')}catch(e){}cover('All done','The sign goes back to sleep and keeps showing your picture.',false)};
+for(const t of ['pointerdown','keydown','input'])addEventListener(t,()=>{used=Date.now()},{passive:true});
+async function beat(){if(!ended&&!document.hidden&&$('cover').hidden){if(used>sent){sent=Date.now();try{await post('/api/touch')}catch(e){}}await refresh()}setTimeout(beat,state&&state.busy||state&&state.wifi.try==='trying'?1500:5000)}
+function start(){const q=new URLSearchParams(location.search).get('k');if(q){keepIn(sessionStorage,'pass','');try{history.replaceState(null,'','/')}catch(e){}}auth.code=(q||keepIn(sessionStorage,'code')||'').toUpperCase();auth.pass=keepIn(sessionStorage,'pass')||'';keepIn(sessionStorage,'code',auth.code);open('saved');if(!auth.code)ask('code');else refresh();setTimeout(beat,5000)}
+start();
+</script>
+</body>
+</html>
